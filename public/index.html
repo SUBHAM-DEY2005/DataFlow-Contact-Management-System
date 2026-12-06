@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data</title>
+
+    <link rel="stylesheet" href="/vendor/css/bootstrap.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <span>Data</span>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <a href="#" class="nav-link active">
+            <span><i class="fa-solid fa-table-cells"></i></span> Dashboard
+        </a>
+
+        <a href="#records" class="nav-link">
+            <span><i class="fa-solid fa-border-all"></i></span> All Records
+        </a>
+
+        <a href="#registration" class="nav-link">
+            <span><i class="fa-solid fa-plus"></i></span> Add New Record
+        </a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Dashboard</div>
+                <h2>Overview</h2>
+            </div>
+
+            <div class="topbar-right">
+                <!-- <div class="connection">
+                    <a>Contrect</a>
+                </div>
+                <div class="connection">
+                    <span></span> System Online
+                </div>
+                <div class="top-avatar">SD</div> -->
+                </div>
+                    <div class="topbar-right">
+                    <a href="Contacts.html" class="login-btn">
+                        Contacts
+                    </a>
+                </div>
+        </header>
+
+
+        <section class="content-area">
+
+            <!-- Welcome -->
+            <div class="welcome-section">
+                <div>
+                    <p class="welcome-tag">YOUR WORKSPACE</p>
+                    <h1>Manage your data </h1>
+                    <p class="welcome-description">
+                        Everything you need to organize, manage and track your records.
+                    </p>
+                </div>
+
+                <a href="#registration" class="primary-btn">
+                    <i class="fa-regular fa-user"></i>Add New Record
+                </a>
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="row g-3 stats-row">
+
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon purple"><i class="fa-regular fa-file"></i></div>
+                            <span class="stat-badge">TOTAL</span>
+                        </div>
+
+                        <p>Total Records</p>
+                        <h2 id="totalRecords">0</h2>
+                        <span class="stat-footer">All stored entries</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Registration -->
+            <section class="panel" id="registration">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-label">RECORD MANAGEMENT</span>
+                        <h3 id="formTitle">Create New Record</h3>
+                        <p>Add personal information to your local database.</p>
+                    </div>
+
+                    <div class="heading-icon"><i class="fa-solid fa-plus"></i></div>
+                </div>
+
+                <form id="userForm">
+
+                    <input type="hidden" id="userId">
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <label for="name">Full Name <span>*</span></label>
+                            <input
+                                type="text"
+                                id="name"
+                                class="form-control custom-input"
+                                placeholder="e.g. John Smith"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="email">Email Address <span>*</span></label>
+                            <input
+                                type="email"
+                                id="email"
+                                class="form-control custom-input"
+                                placeholder="name@example.com"
+                                maxlength="150"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="phone">Phone Number <span>*</span></label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                class="form-control custom-input"
+                                placeholder="+91 98765 43210"
+                                maxlength="20"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="address">Address<span>*</span></label>
+                            <input
+                                type="text"
+                                id="address"
+                                class="form-control custom-input"
+                                placeholder="Enter your address"
+                                maxlength="250"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="primary-btn">
+                            Save Record <span>→</span>
+                        </button>
+
+                        <button type="button" id="cancelBtn" class="secondary-btn" hidden>
+                            Cancel
+                        </button>
+
+                        <button type="reset" id="resetBtn" class="reset-btn">
+                            Clear Form
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Records -->
+            <section class="panel records-panel" id="records">
+
+                <div class="records-heading">
+                    <div>
+                        <span class="section-label">YOUR DATABASE</span>
+                        <h3>All Records</h3>
+                        <p>View and manage your saved information.</p>
+                    </div>
+
+                    <div class="record-count">
+                        <span id="recordCount">0</span> Entries
+                    </div>
+                </div>
+
+                <div class="search-wrapper">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by name, email or phone..."
+                    >
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="custom-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>NAME</th>
+                                <th>EMAIL</th>
+                                <th>PHONE</th>
+                                <th>ADDRESS</th>
+                                <th>DATE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="userList">
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    Loading records...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <footer>
+                <span>© 2026 DataFlow Dashboard</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
